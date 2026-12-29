@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="tr">
-<head>
+<html lang="tr"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101113">
-  <meta name="description" content="Göktuğ Ballıoğlu, Ankara. Elektronik donanım, baskı devre ve gömülü sistem tasarımları.">
+  <meta name="description" content="Elektronik donanım tasarımı, güç elektroniği, PCB tasarımı ve gömülü sistemler üzerine çalışıyorum.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://goktugballioglu.github.io/">
@@ -19,11 +18,11 @@
   <meta name="twitter:image" content="https://goktugballioglu.github.io/assets/portfolio-preview.png">
   <meta name="twitter:image:alt" content="GB · Göktuğ Ballıoğlu">
   <title>Göktuğ Ballıoğlu · Elektrik-Elektronik Mühendisi</title>
-  <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="projects.js" defer></script>
-  <script src="details.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin="">
+  <link rel="stylesheet" href="style.css?v=20261229-3">
+  <script src="projects.js?v=20261229-3" defer=""></script>
+  <script src="details.js?v=20261229-3" defer=""></script>
+  <script src="site.js?v=20261229-3" defer=""></script>
 </head>
 <body>
   <header>
@@ -31,13 +30,13 @@
       <a class="brand" href="#home" aria-label="Göktuğ Ballıoğlu">
         <span class="mark" aria-hidden="true">GB</span>
       </a>
-      <nav id="nav"></nav>
+      <nav id="nav"><a href="#home">Ana Sayfa</a><a href="#projects">Projeler</a><a href="#experience">Deneyim</a><a href="#about">Hakkımda</a><a href="#contact">İletişim</a></nav>
       <div class="controls">
         <div id="languages">
-          <button lang="tr" data-lang="tr" aria-label="Türkçe">TR</button>
-          <button lang="en" data-lang="en" aria-label="English">EN</button>
+          <button lang="tr" data-lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+          <button lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
-        <button id="menu" aria-controls="nav" aria-expanded="false"></button>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menü"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
       </div>
     </div>
   </header>
@@ -45,16 +44,16 @@
     <section id="home">
       <div class="wrap intro">
         <div class="intro-copy">
-          <p id="role" class="role"></p>
+          <p id="role" class="role">Elektrik-Elektronik Mühendisi</p>
           <h1>Göktuğ Ballıoğlu</h1>
-          <p id="pitch"></p>
+          <p id="pitch">Elektronik donanım tasarımı, güç elektroniği, PCB tasarımı ve gömülü sistemler üzerine çalışıyorum.</p>
           <div class="actions">
-            <a href="#projects" class="button primary" id="see-work"></a>
-            <a href="#contact" class="button" id="contact-me"></a>
+            <a href="#projects" class="button primary" id="see-work"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5"></path></svg>Projelerimi gör</a>
+            <a href="#contact" class="button" id="contact-me"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20v14H2z M2 6l10 7L22 6"></path></svg>İletişime geç</a>
           </div>
           <div class="actions cv-downloads">
-            <a class="button" href="assets/goktug-ballioglu-cv-tr.pdf" hreflang="tr" lang="tr" download>Türkçe CV (PDF)</a>
-            <a class="button" href="assets/goktug-ballioglu-cv-en.pdf" hreflang="en" lang="en" download>English CV/Resume (PDF)</a>
+            <a class="button" href="assets/goktug-ballioglu-cv-tr.pdf" hreflang="tr" lang="tr" download=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Türkçe CV (PDF)</a>
+            <a class="button" href="assets/goktug-ballioglu-cv-en.pdf" hreflang="en" lang="en" download=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>English CV/Resume (PDF)</a>
           </div>
         </div>
         <div class="portrait-area">
@@ -63,36 +62,107 @@
             <div class="orbit-line"></div>
             <div class="portrait"><img src="assets/portrait.jpg" alt="Göktuğ Ballıoğlu" fetchpriority="high" width="1200" height="1600"></div>
           </div>
-          <div id="city"></div>
+          <div id="city"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg>Ankara, Türkiye</div>
         </div>
       </div>
     </section>
     <section id="projects" class="block">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="projects-title"></h2>
+          <h2 id="projects-title">Projeler</h2>
         </div>
-        <div id="cards"></div>
+        <div id="cards"><a class="card feature">
+      <div class="media"><img src="assets/load/assembled.jpg" alt="Montajlı elektronik yük ve soğutucular" loading="lazy"></div>
+      <div class="card-text">
+        <p class="kind">Analog Elektronik · Devre Tasarımı</p>
+        <h3>Akım Sınırlamalı Elektronik Yük</h3>
+        <p class="summary">Ayarlanabilir akım sınırına sahip elektronik yükün devre tasarımı, PCB üretimi ve prototip montajı.</p>
+        <div class="tags"><span>Analog elektronik</span><span>Güç elektroniği</span><span>Donanım tasarımı</span><span>PCB tasarımı</span></div>
+      </div><span class="inspect">Projeyi incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a><a class="card feature">
+      <div class="media"><img src="assets/tracker.jpg" alt="Montajlı modül ve pil yalıtımı" loading="lazy"></div>
+      <div class="card-text">
+        <p class="kind">Hareket Takibi · Prototip</p>
+        <h3>MotionVR</h3>
+        <p class="summary">Sekiz kablosuz hareket takip modülü için taşıyıcı kart tasarladım, prototipleri ürettim ve SlimeVR entegrasyonuna katkıda bulundum.</p>
+        <div class="tags"><span>Donanım tasarımı</span><span>PCB tasarımı</span><span>Gömülü sistemler</span><span>Dijital elektronik</span></div>
+      </div><span class="inspect">Projeyi incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a><a class="card feature">
+      <div class="media"><img src="assets/emi/board.png" alt="EMI filtresi · 3B PCB görünümü" loading="lazy"></div>
+      <div class="card-text">
+        <p class="kind">Güç Elektroniği · PCB Tasarımı</p>
+        <h3>İki Hatlı EMI Filtresi</h3>
+        <p class="summary">Diferansiyel ve ortak mod girişimini azaltmak için iki kademeli bir filtre tasarladım. Aynı devre için 3 mm ve 5 mm hat genişliklerine sahip iki PCB yerleşimi hazırladım.</p>
+        <div class="tags"><span>Donanım tasarımı</span><span>PCB tasarımı</span><span>Güç elektroniği</span><span>Analog elektronik</span></div>
+      </div><span class="inspect">Projeyi incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a><a class="card feature">
+      <div class="media"><img src="assets/g15_0.png" alt="Nihai uygunluk · Mavi en yüksek sınıf" loading="lazy"></div>
+      <div class="card-text">
+        <p class="kind">Enerji Sistemleri · Mekânsal Analiz</p>
+        <h3>CBS Tabanlı Ankara Güneş Enerjisi Santrali Yer Seçimi Optimizasyonu</h3>
+        <p class="summary">Ankara’da güneş santrali için aday alanları belirlemek üzere ArcGIS ArcMap’te yedi veri seti birleştirildi.</p>
+        <div class="tags"><span>Yenilenebilir enerji</span><span>CBS ve mekânsal analiz</span><span>Mühendislik veri analizi</span><span>Enerji sistemleri</span><span>Optimizasyon</span></div>
+      </div><span class="inspect">Projeyi incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a><a class="card feature">
+      <div class="media"><img src="assets/ir/board.png" alt="PCB · Altium Designer 3B görünümü" loading="lazy"></div>
+      <div class="card-text">
+        <p class="kind">Donanım · PCB Tasarımı</p>
+        <h3>Kızılötesi Algılama Ve Röle Kontrolü</h3>
+        <p class="summary">Dört katmanlı kartın komponent yerleşimini ve hat yönlendirmesini Altium Designer’da tamamladım.</p>
+        <div class="tags"><span>Donanım tasarımı</span><span>PCB tasarımı</span><span>Analog elektronik</span><span>Dijital elektronik</span></div>
+      </div><span class="inspect">Projeyi incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a><a class="card feature">
+      <div class="media"><img src="assets/heater/3w-cad.png" alt="10 V · 3 W hedefi — EasyEDA kart görünümü" loading="lazy"></div>
+      <div class="card-text">
+        <p class="kind">Esnek Devre · Tasarım</p>
+        <h3>Esnek Rezistif Isıtıcı</h3>
+        <p class="summary">10 V beslemede 3 W ve 6 W güç hedefleri için aynı 30 × 20 mm alana iki farklı rezistif iz deseni tasarladım.</p>
+        <div class="tags"><span>Donanım tasarımı</span><span>PCB tasarımı</span></div>
+      </div><span class="inspect">Projeyi incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a><a class="card feature">
+      <div class="media"><img src="assets/academic/oscillator/prototype.png" alt="RF osilatörü · Montajlı prototip ve koaksiyel çıkış" loading="lazy"></div>
+      <div class="card-text">
+        <p class="kind">RF Ve Anten · Laboratuvar</p>
+        <h3>Akademik Elektronik, RF Ve Anten Tasarımı Projeleri</h3>
+        <p class="summary">144 MHz RF osilatörü ve yükselteci, karıştırıcı devreleri, antenler ve empedans uyumlama üzerine 11 çalışma.</p>
+        <div class="tags"><span>RF ve anten</span><span>Simülasyon ve doğrulama</span><span>Donanım tasarımı</span><span>Analog elektronik</span></div>
+      </div><span class="inspect">Çalışmaları incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a><a class="card feature">
+      <div class="media"><img src="assets/security/board.jpg" alt="Referans tasarım · 3B PCB görünümü" loading="lazy"></div>
+      <div class="card-text">
+        <p class="kind">Altium Designer · Sertifika Eğitimi</p>
+        <h3>Kablosuz Güvenlik Sistemi</h3>
+        <p class="summary">xBowtie’nin Udemy eğitimindeki referans tasarım üzerinden devre şemalarını okumayı, bileşen seçimini ve PCB yerleşimini öğrendim.</p>
+        <div class="tags"><span>Donanım tasarımı</span><span>PCB tasarımı</span><span>Gömülü sistemler</span></div>
+      </div><span class="inspect">Projeyi incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a><a class="card row">
+      
+      <div class="card-text">
+        <p class="kind">Donanım Testi · EMI</p>
+        <h3>Motor Sayacı Sistemi</h3>
+        <p class="summary">ELBESIS’te aday mühendis olarak Altay tankı için planlanan motor sayacı kartlarında arıza tespiti yaptım. EMI testlerinde gözlenen gürültüyü azaltmak için revizyon önerileri hazırladım.</p>
+        <div class="tags"><span>Donanım tasarımı</span><span>Dijital elektronik</span></div>
+      </div><span class="inspect">Projeyi incele<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a></div>
       </div>
     </section>
     <section id="experience" class="block">
       <div class="wrap two-col">
-        <h2 id="experience-title"></h2>
-        <div id="jobs"></div>
+        <h2 id="experience-title">Deneyim</h2>
+        <div id="jobs"><div class="job">
+    <div class="job-title"><h3>ELBESIS</h3><span>23.10.2025 – 16.01.2026</span></div>
+    <strong>Ar-Ge Uzun Dönem Stajyeri</strong><p>Motor sayacı kartlarını test ettim. Ekran ve güç kartlarında gerilim ölçümleri yaptım, donanım hatalarını inceleyip EMI filtreleri ve esnek PCB çalışmalarına katkıda bulundum.</p></div><div class="job">
+    <div class="job-title"><h3>Kontrolmatik Technologies</h3><span>29.08.2025 – 23.10.2025</span></div>
+    <strong>Gönüllü staj</strong><p>Elektrik şemalarını takip ederek pano içi bileşen yerleşimi, montaj ve kablolama çalışmalarına destek verdim.</p></div><div class="job">
+    <div class="job-title"><h3>Yiğit Akü</h3><span>04.08.2025 – 29.08.2025</span></div>
+    <strong>Zorunlu staj</strong><p>Yeni üretim hattında ekipman yerleşimine, mekanik montaja ve PLC panolarının montajına katıldım.</p></div><div class="job">
+    <div class="job-title"><h3>TCDD Teknik</h3><span>29.07.2024 – 24.08.2024</span></div>
+    <strong>Zorunlu staj</strong><p>ERTMS, ATS, röleler, DC-DC dönüştürücüler ve kamera kayıt sistemlerinde bakım ve arıza incelemelerine katıldım.</p></div></div>
       </div>
     </section>
     <section id="about" class="block">
       <div class="wrap two-col">
         <div>
-          <h2 id="about-title"></h2>
-          <p id="bio"></p>
+          <h2 id="about-title">Hakkımda</h2>
+          <p id="bio">Çankaya Üni­ver­si­te­si Elektrik-Elekt­ro­nik Mü­hen­dis­li­ği bö­lü­mün­den Haziran 2026’da mezun oldum. Ankara’da ya­şı­yo­rum. Elekt­ro­nik sis­tem­le­rin şe­ma­tik ta­sa­rı­mın­dan PCB yer­le­şi­mi­ne, kom­po­nent se­çi­min­den pro­to­tip ge­liş­tir­me ve doğ­ru­la­ma sü­reç­le­ri­ne kadar farklı mü­hen­dis­lik alan­la­rın­da ça­lış­ma­lar yü­rü­tü­yo­rum.</p>
           <a class="underlink" href="https://www.linkedin.com/in/goktug-ballioglu-aa6040203" rel="noopener" target="_blank">LinkedIn</a>
         </div>
         <div>
-          <dl id="skills"></dl>
+          <dl id="skills"><div><dt>Devre Ve PCB Tasarımı</dt><dd>Altium Designer, KiCad, EasyEDA, OrCAD, Proteus</dd></div><div><dt>Gömülü Sistemler</dt><dd>STM32, ESP8266, ATmega328P, C, SPI, I2C, UART, CAN</dd></div><div><dt>Test Ve Doğrulama</dt><dd>Osiloskop, multimetre, lehimleme, kart testi ve hata ayıklama</dd></div><div><dt>Simülasyon Ve Analiz</dt><dd>LTspice, MATLAB, Simulink, Ansys, ADS</dd></div></dl>
           <details id="certificates">
-            <summary></summary>
-            <ul></ul>
+            <summary>Sertifikalar Ve Eğitimler</summary>
+            <ul><li>Altium Designer Essentials - On Demand (English)</li><li>Basic Printed Circuit Board Design · Altium</li><li>Basic Embedded Systems Design · Altium</li><li>Altium Education PCB Basic Design Course</li><li>PCB Design - Life Cycle of an Electronic Board · xBowtie</li><li>STM32 ile Gömülü Yazılım Geliştirme İleri Seviye · BTK Akademi</li><li>Crash Course Electronics and PCB Design · Udemy</li><li>MATLAB Onramp · MathWorks</li><li>Altium Global Scholarship Program</li></ul>
           </details>
         </div>
       </div>
@@ -100,34 +170,35 @@
     <section id="contact" class="block">
       <div class="wrap two-col">
         <div>
-          <h2 id="contact-title"></h2>
-          <p id="location"></p>
-          <p id="contact-description"></p>
-          <a id="linkedin" href="https://www.linkedin.com/in/goktug-ballioglu-aa6040203" target="_blank" rel="noopener"></a>
-          <a id="email" href="mailto:goktugballioglu2002@gmail.com"></a>
+          <h2 id="contact-title">İletişim</h2>
+          <p id="location"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg>Ankara, Türkiye</p>
+          <p id="contact-description">Proje önerileri, iş fırsatları veya teknik sorular için bana ulaşabilirsin.</p>
+          <a id="linkedin" href="https://www.linkedin.com/in/goktug-ballioglu-aa6040203" target="_blank" rel="noopener"><span class="linkedin-logo" aria-hidden="true">in</span>LinkedIn</a>
+          <a id="email" href="mailto:goktugballioglu2002@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20v14H2z M2 6l10 7L22 6"></path></svg>goktugballioglu2002@gmail.com</a>
         </div>
-        <form id="message-form" name="contact" method="post" action="https://formspree.io/f/mwlbyqrd" autocomplete="on">
+        <form id="message-form" name="contact" method="post" action="https://formspree.io/f/mwlbyqrd" autocomplete="on" aria-busy="false">
           <input type="hidden" name="sent_at">
-          <div hidden><input name="_gotcha" autocomplete="off" tabindex="-1" aria-label="Website"></div>
-          <label for="name"></label>
-          <input id="name" name="name" autocomplete="name" required pattern=".*\S.*" maxlength="120">
-          <label for="address"></label>
-          <input id="address" name="email" type="email" autocomplete="email" required pattern=".+@.+[.].+" maxlength="254">
-          <label for="subject"></label>
-          <input id="subject" name="subject" required pattern=".*\S.*" maxlength="140">
-          <label for="message"></label>
-          <textarea id="message" name="message" rows="5" required maxlength="5000"></textarea>
-          <button class="button primary" type="submit"></button>
-          <p id="notice" role="status" aria-live="polite"></p>
+          <div hidden=""><input name="_gotcha" autocomplete="off" tabindex="-1" aria-label="Website"></div>
+          <label for="name">Ad Soyad</label>
+          <input id="name" name="name" autocomplete="name" required="" pattern=".*\S.*" maxlength="120">
+          <label for="address">E-posta</label>
+          <input id="address" name="email" type="email" autocomplete="email" required="" pattern=".+@.+[.].+" maxlength="254">
+          <label for="subject">Konu</label>
+          <input id="subject" name="subject" required="" pattern=".*\S.*" maxlength="140">
+          <label for="message">Mesaj</label>
+          <textarea id="message" name="message" rows="5" required="" maxlength="5000"></textarea>
+          <button class="button primary" type="submit">Gönder</button>
+          <p id="notice" role="status" aria-live="polite" data-state=""></p>
         </form>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>© Göktuğ Ballıoğlu</span><a href="#home" id="back"></a></div></footer>
+  <footer><div class="wrap"><span>© Göktuğ Ballıoğlu</span><a href="#home" id="back">Başa dön</a></div></footer>
   <dialog aria-labelledby="project-heading" id="project">
-    <div class="modal-bar"><span></span><button id="switchLang"></button><button id="close"></button></div>
+    <div class="modal-bar"><span></span><button id="switchLang"></button><button id="close" aria-label="Kapat"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"></path></svg></button></div>
     <article></article>
   </dialog>
 <dialog id="viewer" aria-label="Görsel"><div id="controls"></div><div id="stage"><img alt=""></div><p id="caption"></p></dialog>
-</body>
-</html>
+
+
+</body></html>

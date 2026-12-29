@@ -41,7 +41,7 @@ let lang=new URL(location.href).searchParams.get('lang')==='en'?'en':'tr';
 const topics=['all','pcb','power','embedded','hardware','analog','digital','rf','simulation','renewable','gis','analysis','energy','optimization'];
 const modal=$('#project');
 for(const link of document.querySelectorAll('.cv-downloads a')){
-  link.insertAdjacentHTML('afterbegin',icon('download'));
+  if(!link.querySelector('svg'))link.insertAdjacentHTML('afterbegin',icon('download'));
 }
 const pick=pair=>pair[lang==='en'?1:0];
 const tags=p=>'<div class="tags">'+p.topics.map(key=>ui[lang].categories[topics.indexOf(key)]).map(tag=>'<span>'+tag+'</span>').join('')+'</div>';
@@ -112,7 +112,7 @@ function renderBio(text){
     ? ['Üni-ver-si-te-si','Elekt-ro-nik','Mü-hen-dis-li-ği','bö-lü-mün-den','ya-şı-yo-rum','sis-tem-le-rin','şe-ma-tik','ta-sa-rı-mın-dan','yer-le-şi-mi-ne','kom-po-nent','se-çi-min-den','pro-to-tip','ge-liş-tir-me','doğ-ru-la-ma','sü-reç-le-ri-ne','mü-hen-dis-lik','alan-la-rın-da','ça-lış-ma-lar','yü-rü-tü-yo-rum']
     : ['Uni-ver-si-ty','Elec-tri-cal','Elec-tron-ics','En-gi-neer-ing','en-gi-neer-ing','sche-mat-ic','elec-tron-ic','com-po-nent','se-lec-tion','pro-to-type','de-vel-op-ment','val-i-da-tion'];
   for(const word of words){
-    text=text.replaceAll(word.replaceAll('-',''),word.replaceAll('-','\u00ad'));
+    text=text.split(word.split('-').join('')).join(word.split('-').join('\u00ad'));
   }
   $('#bio').textContent=text;
 }
@@ -353,4 +353,5 @@ $('#project article').onclick=e=>{
   if(e.target.closest('.backProject'))closeProject();
 };
 display();
+document.documentElement.classList.add('interactive');
 route();
