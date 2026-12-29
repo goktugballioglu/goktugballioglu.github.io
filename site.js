@@ -9,9 +9,9 @@ const ui = {
     categories:['Tümü','PCB tasarımı','Güç elektroniği','Gömülü sistemler','Donanım tasarımı','Analog elektronik','Dijital elektronik','RF ve anten','Simülasyon ve doğrulama','Yenilenebilir enerji','CBS ve mekânsal analiz','Mühendislik veri analizi','Enerji sistemleri','Optimizasyon'],
     open:'Projeyi incele', close:'Kapat',  menu:'Menü',
     bio:'Çankaya Üniversitesi Elektrik-Elektronik Mühendisliği bölümünden Haziran 2026’da mezun oldum. Ankara’da yaşıyorum. Elektronik sistemlerin şematik tasarımından PCB yerleşimine, komponent seçiminden prototip geliştirme ve doğrulama süreçlerine kadar farklı mühendislik alanlarında çalışmalar yürütüyorum.',
-    skills:['Devre Ve PCB Tasarımı','Gömülü Sistemler','Test Ve Doğrulama','Simülasyon Ve Analiz'],
+    skills:['Devre ve PCB Tasarımı','Gömülü Sistemler','Test ve Doğrulama','Simülasyon ve Analiz'],
     tools:'Osiloskop, multimetre, lehimleme, kart testi ve hata ayıklama',
-    cert:'Sertifikalar Ve Eğitimler'
+    cert:'Sertifikalar ve Eğitimler'
   },
   en: {
     nav:['Home','Projects','Experience','About','Contact'],

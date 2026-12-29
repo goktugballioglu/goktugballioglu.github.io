@@ -95,7 +95,7 @@ const projects = [
         "The BMI160 senses acceleration and angular velocity on three axes. An ESP8266 D1 Mini sends readings over 2.4 GHz Wi-Fi to SlimeVR, which maps orientations to the avatar."
       ],
       [
-        "Üretim Ve Montaj",
+        "Üretim ve Montaj",
         "Fabrication And Assembly",
         "KiCad yerleşiminde anten altında bakırsız alan bıraktım. Modülleri değiştirilebilir taşıyıcıya lehimledim. Aşındırma sırasında kopan hatlar tel ve lehimle onarıldı. Ara parçalar BMI160 ile D1 Mini arasında açıklık sağladı.",
         "I left a copper keepout under the antenna in KiCad and soldered the modules onto a carrier. Broken etched traces were repaired with wire and solder. Spacers provided clearance between the BMI160 and D1 Mini."
@@ -253,132 +253,6 @@ const projects = [
     ]
   },
   {
-    "id": "gis",
-    "topics": [
-      "renewable",
-      "gis",
-      "analysis",
-      "energy",
-      "optimization"
-    ],
-    "title": [
-      "CBS Tabanlı Ankara Güneş Enerjisi Santrali Yer Seçimi Optimizasyonu",
-      "GIS-Based Solar Power Plant Site Optimization In Ankara"
-    ],
-    "area": [
-      "Enerji Sistemleri · Mekânsal Analiz",
-      "Energy Systems · Spatial Analysis"
-    ],
-    "summary": [
-      "Ankara’da güneş santrali için aday alanları belirlemek üzere ArcGIS ArcMap’te yedi veri seti birleştirildi.",
-      "Seven datasets were combined in ArcGIS ArcMap to identify candidate sites for solar power plants in Ankara."
-    ],
-    "notes": [
-      [
-        "Çalışma Alanı",
-        "Study Area",
-        "Harita Genel Müdürlüğünün idari sınır vektörü ve Clip aracıyla ulusal veriler Ankara il sınırlarına kırpıldı. Sayısal yükseklik modeli (DEM), eğim ve bakı hesaplarının temelini oluşturdu. Spatial Analyst Hillshade aracıyla arazi kabartısı incelendi.",
-        "The Clip tool restricted national data to Ankara Province using the administrative boundary from the General Directorate of Mapping. The digital elevation model (DEM) provided the basis for slope and aspect. Spatial Analyst Hillshade provided a view of terrain relief."
-      ],
-      [
-        "Güneş Ve Arazi",
-        "Solar Resource And Terrain",
-        "Global Solar Atlas yıllık ışınımı kWh/m² olarak sağladı. Slope aracıyla 0–63° aralığında eğim hesaplandı. 0–4° aralığı daha az tesviye gerektirebileceği için öncelikliydi. Aspect aracıyla güney, güneydoğu ve güneybatı yönleri önceliklendirildi.",
-        "Global Solar Atlas supplied annual irradiation in kWh/m². The Slope tool returned 0–63°. The model favoured 0–4° to limit grading. The Aspect tool identified south, southeast and southwest slopes as preferred orientations."
-      ],
-      [
-        "Şebeke Erişimi",
-        "Grid Access",
-        "Overpass Turbo üzerinden OpenStreetMap enerji nakil hatları sorgulandı. İl sınırına kırpılan hatlara en kısa doğrusal mesafe Euclidean Distance ile hesaplandı. Bu mesafe olası bağlantı uzunluğunu taramak için kullanıldı. Hat kapasitesi ve güzergâh ayrıca incelenmeli.",
-        "Overpass Turbo supplied transmission line data from OpenStreetMap. Euclidean Distance measured straight-line distance to the nearest clipped line. This screens potential connection length. Capacity and routing require separate checks."
-      ],
-      [
-        "Çok Kriterli Karar Analizi",
-        "Multi-Criteria Decision Analysis",
-        "Reclassify ile her katmana 1–5 arasında uygunluk puanı verildi. Yüksek ışınım, düşük eğim ve hatlara yakınlık daha yüksek puan aldı. Weighted Overlay her hücre için puanları ağırlıklarıyla topladı. Uygunluk skoru = 0,35 × ışınım + 0,25 × eğim + 0,20 × bakı + 0,20 × yakınlık.",
-        "Reclassify assigned each layer a suitability score from 1 to 5. Higher irradiation, gentler slopes and shorter distances scored higher. Weighted Overlay combined the scores for each cell. Suitability score = 0.35 × irradiation + 0.25 × slope + 0.20 × aspect + 0.20 × proximity."
-      ],
-      [
-        "Arazi Kullanımı Ve Sonuç",
-        "Land Cover And Outcome",
-        "CORINE Land Cover 2018 katmanı hesaplamadan sonra kontrol için kullanıldı. Orman, havalimanı ve kent merkezleriyle çakışmalar incelendi. Mera ve seyrek bitki örtülü alanlar değerlendirildi. Mavi bölgeler en yüksek uygunluk sınıfını gösteriyor. Harita ön fizibilite için aday alanları belirliyor. Saha ve yatırım kararı ek inceleme gerektiriyor.",
-        "CORINE Land Cover 2018 served as a check after scoring. The review covered overlap with forests, airports and urban centres, as well as pasture and sparse vegetation. Blue indicates the highest suitability class. The map identifies candidates for preliminary feasibility studies. Site and investment decisions require further assessment."
-      ]
-    ],
-    "photos": [
-      [
-        "g15_0.png",
-        "Nihai uygunluk · Mavi en yüksek sınıf",
-        "Final suitability · Blue marks the highest class"
-      ],
-      [
-        "g3_0.png",
-        "DEM · Yükseklik 2.042 m’ye ulaşıyor",
-        "DEM · Elevation reaches 2,042 m"
-      ],
-      [
-        "g4_0.png",
-        "Hillshade · Aydınlatma ile yüzey biçimi",
-        "Hillshade · Relief under simulated lighting"
-      ],
-      [
-        "g5_0.png",
-        "Ankara il sınırı · Analiz maskesi",
-        "Ankara Province · Analysis boundary"
-      ],
-      [
-        "g6_0.png",
-        "Yıllık ışınım · Güneyde daha yüksek değerler",
-        "Annual irradiation · Higher values in the south"
-      ],
-      [
-        "g7_0.png",
-        "Eğim · Yeşil alanlar 0–4°",
-        "Slope · Green areas span 0–4°"
-      ],
-      [
-        "g8_0.png",
-        "Bakı · Yamaç yönleri",
-        "Aspect · Slope orientation"
-      ],
-      [
-        "g9_0.png",
-        "İletim hatları · © OpenStreetMap katkıda bulunanlar",
-        "Transmission lines · © OpenStreetMap contributors"
-      ],
-      [
-        "g10_0.png",
-        "Öklid mesafesi · Sarı ve turuncu yakın bölgeler",
-        "Euclidean distance · Yellow and orange indicate proximity"
-      ],
-      [
-        "g11_0.png",
-        "CORINE 2018 · Arazi örtüsü kontrolü",
-        "CORINE 2018 · Land cover check"
-      ],
-      [
-        "g12_0.png",
-        "Dört kriterin uygunluk sınıfları",
-        "Suitability classes for four criteria"
-      ],
-      [
-        "g13_2.png",
-        "Işınım dağılımı · Jenks doğal kırılmaları",
-        "Irradiation distribution · Jenks natural breaks"
-      ],
-      [
-        "g13_3.png",
-        "Işınım sınıf aralıkları",
-        "Irradiation class intervals"
-      ],
-      [
-        "g13_4.png",
-        "Yeniden sınıflandırma · Işınım puanları",
-        "Reclassification · Irradiation scores"
-      ]
-    ]
-  },
-  {
     "id": "ir",
     "topics": [
       "hardware",
@@ -387,7 +261,7 @@ const projects = [
       "digital"
     ],
     "title": [
-      "Kızılötesi Algılama Ve Röle Kontrolü",
+      "Kızılötesi Algılama ve Röle Kontrolü",
       "Infrared Sensing And Relay Control"
     ],
     "area": [
@@ -400,7 +274,7 @@ const projects = [
     ],
     "notes": [
       [
-        "Optik Eşik Ve Sayaç",
+        "Optik Eşik ve Sayaç",
         "Optical Threshold And Counter",
         "TSAL6200 vericinin ışığını PT334-6B algılar. LM358 sensör gerilimini ayarlı referansla karşılaştırır. CD4017’nin ikinci sayım çıkışı reset girişine döner. Q1 çıkışı 2N7002 üzerinden röleyi sürer. D1 bobin gerilimini sınırlar.",
         "The PT334-6B senses light from the TSAL6200. An LM358 compares the sensor voltage with an adjustable reference. The CD4017 second count resets the counter. The Q1 output drives the relay through a 2N7002. D1 clamps coil voltage."
@@ -522,11 +396,11 @@ const projects = [
       "analog"
     ],
     "title": [
-      "Akademik Elektronik, RF Ve Anten Tasarımı Projeleri",
+      "Akademik Elektronik, RF ve Anten Tasarımı Projeleri",
       "Academic Electronics, RF & Antenna Design Projects"
     ],
     "area": [
-      "RF Ve Anten · Laboratuvar",
+      "RF ve Anten · Laboratuvar",
       "RF & Antennas · Laboratory"
     ],
     "summary": [
@@ -539,7 +413,7 @@ const projects = [
       {
         "id": "academic/oscillator",
         "area": [
-          "RF Ve Mikrodalga Devre Tasarımı",
+          "RF ve Mikrodalga Devre Tasarımı",
           "RF & Microwave Circuit Design"
         ],
         "topics": [
@@ -563,13 +437,13 @@ const projects = [
             "S-parameters and the load stability circle were examined for the 10 V circuit. The initial model gave |S₁₁| = 1.002 at 144 MHz. A harmonic balance setup with OscPort was used for large-signal behaviour."
           ],
           [
-            "Prototip Ve Bakır Yerleşimi",
+            "Prototip ve Bakır Yerleşimi",
             "Prototype And Copper Layout",
             "Kartın solunda besleme bağlantısı ve hava nüveli bobin, ortasında transistör, sağında koaksiyel RF çıkışı bulunuyor. Ölçülü referans yerleşim, ayar kolunu ve mikroşerit bağlantıları prototiple karşılaştırmayı sağlıyor.",
             "The supply connection and air-core coil sit on the left, the transistor in the centre and the coaxial RF output on the right. The dimensioned reference layout shows how the tuning branch and microstrip connections correspond to the prototype."
           ],
           [
-            "Simülasyon Ve Ölçüm",
+            "Simülasyon ve Ölçüm",
             "Simulation And Measurement",
             "ADS’te temel bileşen yaklaşık 10 dBm, ikinci harmonik yaklaşık −20 dBm seviyesinde. Osiloskop kaydında 144,0 MHz okunuyor. Ölçüm hedef frekansla örtüşüyor. Çıkış gücü ve harmonik seviyeleri yalnızca simülasyondan alınmıştır.",
             "ADS shows a fundamental near 10 dBm and a second harmonic near −20 dBm. The oscilloscope reads 144.0 MHz, consistent with the target frequency. Output power and harmonic levels come from simulation only."
@@ -625,7 +499,7 @@ const projects = [
           "144 MHz RF Amplifier"
         ],
         "area": [
-          "RF Ve Mikrodalga Devre Tasarımı",
+          "RF ve Mikrodalga Devre Tasarımı",
           "RF & Microwave Circuit Design"
         ],
         "summary": [
@@ -672,7 +546,7 @@ const projects = [
       {
         "id": "academic/dipole",
         "area": [
-          "Anten Tasarımı Ve Elektromanyetik Simülasyon",
+          "Anten Tasarımı ve Elektromanyetik Simülasyon",
           "Antenna Design & Electromagnetic Simulation"
         ],
         "topics": [
@@ -681,7 +555,7 @@ const projects = [
           "hardware"
         ],
         "title": [
-          "433 MHz Tel Dipol Ve Yansıma Ölçümleri",
+          "433 MHz Tel Dipol ve Yansıma Ölçümleri",
           "433 MHz Wire Dipole And Reflection Measurements"
         ],
         "summary": [
@@ -739,7 +613,7 @@ const projects = [
       {
         "id": "academic/array",
         "area": [
-          "Anten Tasarımı Ve Elektromanyetik Simülasyon",
+          "Anten Tasarımı ve Elektromanyetik Simülasyon",
           "Antenna Design & Electromagnetic Simulation"
         ],
         "topics": [
@@ -789,7 +663,7 @@ const projects = [
       {
         "id": "academic/loop",
         "area": [
-          "Anten Tasarımı Ve Elektromanyetik Simülasyon",
+          "Anten Tasarımı ve Elektromanyetik Simülasyon",
           "Antenna Design & Electromagnetic Simulation"
         ],
         "topics": [
@@ -834,7 +708,7 @@ const projects = [
       {
         "id": "academic/lc",
         "area": [
-          "RF Ve Mikrodalga Devre Tasarımı",
+          "RF ve Mikrodalga Devre Tasarımı",
           "RF & Microwave Circuit Design"
         ],
         "topics": [
@@ -852,7 +726,7 @@ const projects = [
         ],
         "notes": [
           [
-            "Devre Ve ADS Modeli",
+            "Devre ve ADS Modeli",
             "Circuit And ADS Model",
             "Seri 15 pF kondansatör ve yüke paralel 120 nH bobin kullanıldı. ADS’te 10–200 MHz taramasında S₁₁, 143,9 MHz’te −18,751 dB olarak hesaplandı.",
             "The network uses a 15 pF series capacitor and a 120 nH inductor in parallel with the load. A 10–200 MHz ADS sweep gave S₁₁ of −18.751 dB at 143.9 MHz."
@@ -895,7 +769,7 @@ const projects = [
       {
         "id": "academic/attenuator",
         "area": [
-          "RF Ve Mikrodalga Devre Tasarımı",
+          "RF ve Mikrodalga Devre Tasarımı",
           "RF & Microwave Circuit Design"
         ],
         "topics": [
@@ -919,7 +793,7 @@ const projects = [
             "The 50 Ω π network has two 91 Ω shunt resistors and a 68 Ω series resistor. Calculated transmission is −10.06 dB. The equivalent T design calls for two 25.97 Ω series resistors and a 35.14 Ω shunt resistor."
           ],
           [
-            "ADS Ve Kart Ölçümü",
+            "ADS ve Kart Ölçümü",
             "ADS And Board Measurements",
             "ADS taramasında 269 MHz’te |S₁₂| = 0,314 ve 404 MHz’te |S₁₁| = 0,023 görüldü. Test kartının 17 numaralı bölümünde ölçülen S₂₁, 127,42 MHz’te −10,096 dB ve 261,94 MHz’te −10,038 dB oldu. Aynı noktalarda S₁₁ sırasıyla −33,629 ve −34,513 dB.",
             "The ADS sweep gave |S₁₂| = 0.314 at 269 MHz and |S₁₁| = 0.023 at 404 MHz. Test section 17 showed S₂₁ of −10.096 dB at 127.42 MHz and −10.038 dB at 261.94 MHz. S₁₁ at those points was −33.629 and −34.513 dB, respectively."
@@ -956,7 +830,7 @@ const projects = [
       {
         "id": "academic/fet",
         "area": [
-          "RF Ve Mikrodalga Devre Tasarımı",
+          "RF ve Mikrodalga Devre Tasarımı",
           "RF & Microwave Circuit Design"
         ],
         "topics": [
@@ -1010,7 +884,7 @@ const projects = [
           "400/433 MHz Diode Mixer"
         ],
         "area": [
-          "RF Ve Mikrodalga Devre Tasarımı",
+          "RF ve Mikrodalga Devre Tasarımı",
           "RF & Microwave Circuit Design"
         ],
         "summary": [
@@ -1051,7 +925,7 @@ const projects = [
       {
         "id": "academic/lines",
         "area": [
-          "ADS Simülasyonları Ve RF Analizi",
+          "ADS Simülasyonları ve RF Analizi",
           "ADS Simulations & RF Analysis"
         ],
         "topics": [
@@ -1059,7 +933,7 @@ const projects = [
           "simulation"
         ],
         "title": [
-          "İletim Hattında Empedans Ve Smith Diyagramı",
+          "İletim Hattında Empedans ve Smith Diyagramı",
           "Transmission-Line Impedance And The Smith Chart"
         ],
         "summary": [
@@ -1074,7 +948,7 @@ const projects = [
             "A 50 cm section of 50 Ω line terminated in 100 Ω was modelled with an electrical length of 144°. The Smith chart estimate was about 50 + j35 Ω. ADS returned 49.104 + j35.026 Ω."
           ],
           [
-            "Yansıma Ve Güç Aktarımı",
+            "Yansıma ve Güç Aktarımı",
             "Reflection And Power Transfer",
             "Yansıma katsayısının genliği 0,33 alınarak 72°–360° faz taramasıyla sabit VSWR çemberi oluşturuldu. Ayrı bir 1 GHz modelinde 180° hat için 30 Ω kaynak ve 75 Ω yük değerleri güç kazancı hesabında kullanıldı.",
             "A phase sweep from 72° to 360° at a reflection magnitude of 0.33 traced a constant VSWR circle. A separate 1 GHz model used a 180° line with 30 Ω source and 75 Ω load values in the power gain calculation."
@@ -1111,7 +985,7 @@ const projects = [
       {
         "id": "academic/transformer",
         "area": [
-          "ADS Simülasyonları Ve RF Analizi",
+          "ADS Simülasyonları ve RF Analizi",
           "ADS Simulations & RF Analysis"
         ],
         "topics": [
@@ -1128,7 +1002,7 @@ const projects = [
         ],
         "notes": [
           [
-            "Dirençli Yük Ve ADS Taraması",
+            "Dirençli Yük ve ADS Taraması",
             "Resistive Load And ADS Sweep",
             "200 Ω yük için hesaplanan çeyrek dalga hat empedansı 100 Ω. ADS’te 90° hattın karakteristik empedansı 50–150 Ω aralığında 1 Ω adımlarla tarandı. Smith diyagramında S₁₁ eğrisinin merkezden geçişi uyum noktasını gösteriyor.",
             "A 200 Ω load requires a calculated quarter-wave impedance of 100 Ω. The ADS sweep varied the 90° line impedance from 50 to 150 Ω in 1 Ω steps. The S₁₁ trace crosses the Smith chart centre at the match."
@@ -1171,6 +1045,132 @@ const projects = [
     ]
   },
   {
+    "id": "gis",
+    "topics": [
+      "renewable",
+      "gis",
+      "analysis",
+      "energy",
+      "optimization"
+    ],
+    "title": [
+      "CBS Tabanlı Ankara Güneş Enerjisi Santrali Yer Seçimi Optimizasyonu",
+      "GIS-Based Solar Power Plant Site Optimization In Ankara"
+    ],
+    "area": [
+      "Enerji Sistemleri · Mekânsal Analiz",
+      "Energy Systems · Spatial Analysis"
+    ],
+    "summary": [
+      "Ankara’da güneş santrali için aday alanları belirlemek üzere ArcGIS ArcMap’te yedi veri setini birleştirdim.",
+      "Seven datasets were combined in ArcGIS ArcMap to identify candidate sites for solar power plants in Ankara."
+    ],
+    "notes": [
+      [
+        "Çalışma Alanı",
+        "Study Area",
+        "Harita Genel Müdürlüğünün idari sınır vektörü ve Clip aracıyla ulusal veriler Ankara il sınırlarına kırpıldı. Sayısal yükseklik modeli (DEM), eğim ve bakı hesaplarının temelini oluşturdu. Spatial Analyst Hillshade aracıyla arazi kabartısı incelendi.",
+        "The Clip tool restricted national data to Ankara Province using the administrative boundary from the General Directorate of Mapping. The digital elevation model (DEM) provided the basis for slope and aspect. Spatial Analyst Hillshade provided a view of terrain relief."
+      ],
+      [
+        "Güneş ve Arazi",
+        "Solar Resource And Terrain",
+        "Global Solar Atlas yıllık ışınımı kWh/m² olarak sağladı. Slope aracıyla 0–63° aralığında eğim hesaplandı. 0–4° aralığı daha az tesviye gerektirebileceği için öncelikliydi. Aspect aracıyla güney, güneydoğu ve güneybatı yönleri önceliklendirildi.",
+        "Global Solar Atlas supplied annual irradiation in kWh/m². The Slope tool returned 0–63°. The model favoured 0–4° to limit grading. The Aspect tool identified south, southeast and southwest slopes as preferred orientations."
+      ],
+      [
+        "Şebeke Erişimi",
+        "Grid Access",
+        "Overpass Turbo üzerinden OpenStreetMap enerji nakil hatları sorgulandı. İl sınırına kırpılan hatlara en kısa doğrusal mesafe Euclidean Distance ile hesaplandı. Bu mesafe olası bağlantı uzunluğunu taramak için kullanıldı. Hat kapasitesi ve güzergâh ayrıca incelenmeli.",
+        "Overpass Turbo supplied transmission line data from OpenStreetMap. Euclidean Distance measured straight-line distance to the nearest clipped line. This screens potential connection length. Capacity and routing require separate checks."
+      ],
+      [
+        "Çok Kriterli Karar Analizi",
+        "Multi-Criteria Decision Analysis",
+        "Reclassify ile her katmana 1–5 arasında uygunluk puanı verildi. Yüksek ışınım, düşük eğim ve hatlara yakınlık daha yüksek puan aldı. Weighted Overlay her hücre için puanları ağırlıklarıyla topladı. Uygunluk skoru = 0,35 × ışınım + 0,25 × eğim + 0,20 × bakı + 0,20 × yakınlık.",
+        "Reclassify assigned each layer a suitability score from 1 to 5. Higher irradiation, gentler slopes and shorter distances scored higher. Weighted Overlay combined the scores for each cell. Suitability score = 0.35 × irradiation + 0.25 × slope + 0.20 × aspect + 0.20 × proximity."
+      ],
+      [
+        "Arazi Kullanımı ve Sonuç",
+        "Land Cover And Outcome",
+        "CORINE Land Cover 2018 katmanı hesaplamadan sonra kontrol için kullanıldı. Orman, havalimanı ve kent merkezleriyle çakışmalar incelendi. Mera ve seyrek bitki örtülü alanlar değerlendirildi. Mavi bölgeler en yüksek uygunluk sınıfını gösteriyor. Harita ön fizibilite için aday alanları belirliyor. Saha ve yatırım kararı ek inceleme gerektiriyor.",
+        "CORINE Land Cover 2018 served as a check after scoring. The review covered overlap with forests, airports and urban centres, as well as pasture and sparse vegetation. Blue indicates the highest suitability class. The map identifies candidates for preliminary feasibility studies. Site and investment decisions require further assessment."
+      ]
+    ],
+    "photos": [
+      [
+        "g15_0.png",
+        "Nihai uygunluk · Mavi en yüksek sınıf",
+        "Final suitability · Blue marks the highest class"
+      ],
+      [
+        "g3_0.png",
+        "DEM · Yükseklik 2.042 m’ye ulaşıyor",
+        "DEM · Elevation reaches 2,042 m"
+      ],
+      [
+        "g4_0.png",
+        "Hillshade · Aydınlatma ile yüzey biçimi",
+        "Hillshade · Relief under simulated lighting"
+      ],
+      [
+        "g5_0.png",
+        "Ankara il sınırı · Analiz maskesi",
+        "Ankara Province · Analysis boundary"
+      ],
+      [
+        "g6_0.png",
+        "Yıllık ışınım · Güneyde daha yüksek değerler",
+        "Annual irradiation · Higher values in the south"
+      ],
+      [
+        "g7_0.png",
+        "Eğim · Yeşil alanlar 0–4°",
+        "Slope · Green areas span 0–4°"
+      ],
+      [
+        "g8_0.png",
+        "Bakı · Yamaç yönleri",
+        "Aspect · Slope orientation"
+      ],
+      [
+        "g9_0.png",
+        "İletim hatları · © OpenStreetMap katkıda bulunanlar",
+        "Transmission lines · © OpenStreetMap contributors"
+      ],
+      [
+        "g10_0.png",
+        "Öklid mesafesi · Sarı ve turuncu yakın bölgeler",
+        "Euclidean distance · Yellow and orange indicate proximity"
+      ],
+      [
+        "g11_0.png",
+        "CORINE 2018 · Arazi örtüsü kontrolü",
+        "CORINE 2018 · Land cover check"
+      ],
+      [
+        "g12_0.png",
+        "Dört kriterin uygunluk sınıfları",
+        "Suitability classes for four criteria"
+      ],
+      [
+        "g13_2.png",
+        "Işınım dağılımı · Jenks doğal kırılmaları",
+        "Irradiation distribution · Jenks natural breaks"
+      ],
+      [
+        "g13_3.png",
+        "Işınım sınıf aralıkları",
+        "Irradiation class intervals"
+      ],
+      [
+        "g13_4.png",
+        "Yeniden sınıflandırma · Işınım puanları",
+        "Reclassification · Irradiation scores"
+      ]
+    ]
+  },
+  {
     "id": "library",
     "topics": [
       "hardware",
@@ -1203,7 +1203,7 @@ const projects = [
         "The reference design pairs an STM32F103 microcontroller with a PIR motion detector and temperature sensors. The ESP32 Wi-Fi module connects to the controller over UART. I studied these connections along with the relay and buzzer circuits."
       ],
       [
-        "Bileşen Seçimi Ve Yerleşim",
+        "Bileşen Seçimi ve Yerleşim",
         "Component Selection And Layout",
         "Muadil bileşenleri elektriksel özellik, bulunabilirlik, fiyat ve kılıf uyumuna göre karşılaştırdım. Altium’da sembol pinlerini veri sayfalarındaki pin dizilimi ve PCB pedleriyle eşleştirdim.",
         "I compared alternatives by electrical specifications, availability, cost and package compatibility. In Altium, I matched symbol pins to datasheet pinouts and PCB pads."
@@ -1257,8 +1257,8 @@ const projects = [
       "Hardware Testing · EMI"
     ],
     "summary": [
-      "ELBESIS’te aday mühendis olarak Altay tankı için planlanan motor sayacı kartlarında arıza tespiti yaptım. EMI testlerinde gözlenen gürültüyü azaltmak için revizyon önerileri hazırladım.",
-      "As a trainee engineer at ELBESIS, I diagnosed faults in engine counter boards intended for the Altay tank and proposed changes to reduce noise observed during EMI tests."
+      "ELBESIS’te Ar-Ge uzun dönem stajyeri olarak motor sayacı kartlarında arıza tespiti yaptım ve EMI iyileştirme çalışmalarına katkıda bulundum.",
+      "As a long-term R&D intern at ELBESIS, I diagnosed faults in engine counter boards and contributed to EMI improvement work."
     ],
     "photos": [],
     "notes": [
@@ -1269,16 +1269,10 @@ const projects = [
         "I measured supply voltages on the display and power boards. I checked the microcontroller circuits, EEPROM and ribbon cable connections to trace the source of each fault."
       ],
       [
-        "EMI Testleri Ve Sonuçları",
-        "EMI Testing And Results",
-        "ATAQ İleri Teknoloji’de çalışan kartlar üzerinde gerçekleştirilen MIL-STD kapsamındaki elektromanyetik girişim (EMI) testlerini takip ettim. Test sırasında kartta yüksek seviyede elektriksel gürültü gözlendi ve cihaz testi geçemedi.",
-        "I monitored electromagnetic interference (EMI) tests on functional boards at ATAQ İleri Teknoloji under MIL-STD requirements. The tests revealed high levels of electrical noise on the board, and the device failed the test."
-      ],
-      [
-        "Revizyon Önerisi",
-        "Proposed Revision",
-        "Boşta kalan dijital girişlerin kararlı bir lojik seviyede kalması için pull-up ve pull-down dirençlerinin değerlerini ve bağlantılarını gözden geçirmeyi önerdim.",
-        "I recommended reviewing pull-up and pull-down resistor values and connections to keep undriven digital inputs at a stable logic level."
+        "EMI Çalışmaları",
+        "EMI Work",
+        "EMI testlerini takip ettim ve iyileştirme önerileri hazırladım.",
+        "I followed EMI tests and prepared improvement proposals."
       ]
     ]
   }
