@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="Göktuğ Ballıoğlu, Ankara. Elektronik donanım, baskı devre ve gömülü sistem tasarımları.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gokthunder.github.io/">
+  <meta property="og:title" content="Göktuğ Ballıoğlu · Elektrik-Elektronik Mühendisi">
+  <meta property="og:description" content="Elektronik donanım, güç elektroniği, PCB tasarımı ve gömülü sistemler.">
+  <meta property="og:image" content="https://gokthunder.github.io/assets/emi/board.png">
+  <meta property="og:image:alt" content="EMI filtresi PCB tasarımı">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Göktuğ Ballıoğlu · Elektrik-Elektronik Mühendisi</title>
+  <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="details.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Göktuğ Ballıoğlu">
+        <span class="mark" aria-hidden="true">GB</span>
+      </a>
+      <nav id="nav"></nav>
+      <div class="controls">
+        <div id="languages">
+          <button lang="tr" data-lang="tr" aria-label="Türkçe">TR</button>
+          <button lang="en" data-lang="en" aria-label="English">EN</button>
+        </div>
+        <a id="cv" class="button small" download="Göktuğ_Ballıoğlu_CV.pdf"></a>
+        <button id="menu" aria-controls="nav" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="wrap intro">
+        <div class="intro-copy">
+          <p id="role" class="role"></p>
+          <h1>Göktuğ Ballıoğlu</h1>
+          <p id="pitch"></p>
+          <div class="actions">
+            <a href="#projects" class="button primary" id="see-work"></a>
+            <a href="#contact" class="button" id="contact-me"></a>
+          </div>
+        </div>
+        <div class="portrait-area">
+          <div class="orbit">
+            <div class="ticks"></div>
+            <div class="orbit-line"></div>
+            <div class="portrait"><img src="assets/portrait.png" alt="Göktuğ Ballıoğlu" fetchpriority="high" width="1254" height="1254"></div>
+          </div>
+          <div id="city"></div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="projects-title"></h2>
+        </div>
+        <div id="cards"></div>
+      </div>
+    </section>
+    <section id="experience" class="block">
+      <div class="wrap two-col">
+        <h2 id="experience-title"></h2>
+        <div id="jobs"></div>
+      </div>
+    </section>
+    <section id="about" class="block">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="about-title"></h2>
+          <p id="bio"></p>
+          <a class="underlink" href="https://www.linkedin.com/in/goktug-ballioglu-aa6040203" rel="noopener" target="_blank">LinkedIn</a>
+        </div>
+        <div>
+          <dl id="skills"></dl>
+          <details id="certificates">
+            <summary></summary>
+            <ul></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="block">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="contact-title"></h2>
+          <p id="location"></p>
+          <p id="contact-description"></p>
+          <a id="linkedin" href="https://www.linkedin.com/in/goktug-ballioglu-aa6040203" target="_blank" rel="noopener"></a>
+          <a id="email" href="mailto:goktugballioglu2002@gmail.com"></a>
+        </div>
+        <form id="message-form" name="contact" method="post" action="https://formspree.io/f/mwlbyqrd" autocomplete="on">
+          <input type="hidden" name="sent_at">
+          <div hidden><input name="_gotcha" autocomplete="off" tabindex="-1" aria-label="Website"></div>
+          <label for="name"></label>
+          <input id="name" name="name" autocomplete="name" required pattern=".*\S.*" maxlength="120">
+          <label for="address"></label>
+          <input id="address" name="email" type="email" autocomplete="email" required pattern=".+@.+[.].+" maxlength="254">
+          <label for="subject"></label>
+          <input id="subject" name="subject" required pattern=".*\S.*" maxlength="140">
+          <label for="message"></label>
+          <textarea id="message" name="message" rows="5" required maxlength="5000"></textarea>
+          <button class="button primary" type="submit"></button>
+          <p id="notice" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© Göktuğ Ballıoğlu</span><a href="#home" id="back"></a></div></footer>
+  <dialog aria-labelledby="project-heading" id="project">
+    <div class="modal-bar"><span></span><button id="switchLang"></button><button id="close"></button></div>
+    <article></article>
+  </dialog>
+<dialog id="viewer" aria-label="Görsel"><div id="controls"></div><div id="stage"><img alt=""></div><p id="caption"></p></dialog>
+</body>
+</html>
