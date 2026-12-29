@@ -19,10 +19,10 @@
   <meta name="twitter:image:alt" content="GB · Göktuğ Ballıoğlu">
   <title>Göktuğ Ballıoğlu · Elektrik-Elektronik Mühendisi</title>
   <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin="">
-  <link rel="stylesheet" href="style.css?v=20261229-3">
+  <link rel="stylesheet" href="style.css?v=analytics-1">
   <script src="projects.js?v=20261229-3" defer=""></script>
   <script src="details.js?v=20261229-5" defer=""></script>
-  <script src="site.js?v=20261229-4" defer=""></script>
+  <script src="site.js?v=analytics-1" defer=""></script>
 </head>
 <body>
   <header>
@@ -193,7 +193,14 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>© Göktuğ Ballıoğlu</span><a href="#home" id="back">Başa dön</a></div></footer>
+  <footer><div class="wrap"><span>© Göktuğ Ballıoğlu</span><button id="analytics-settings" hidden>İstatistik tercihleri</button><a href="#home" id="back">Başa dön</a></div></footer>
+  <aside id="analytics-choice" aria-label="Google Analytics" hidden>
+    <p></p>
+    <div class="actions">
+      <button class="button" id="analytics-deny"></button>
+      <button class="button" id="analytics-allow"></button>
+    </div>
+  </aside>
   <dialog aria-labelledby="project-heading" id="project">
     <div class="modal-bar"><span></span><button id="switchLang"></button><button id="close" aria-label="Kapat"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"></path></svg></button></div>
     <article></article>

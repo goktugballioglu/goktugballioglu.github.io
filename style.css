@@ -351,3 +351,14 @@ figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
   html:not(.interactive) nav a{font-size:.82rem;padding:2px 0}
 }
 html:not(.interactive) .inspect{display:none}
+footer .wrap{flex-wrap:wrap;gap:14px}
+#analytics-settings{color:var(--muted);font-size:.9rem}
+#analytics-settings:hover{color:var(--gold)}
+#analytics-choice{
+ position:fixed;z-index:5;bottom:calc(14px + env(safe-area-inset-bottom));right:14px;
+ width:min(380px,calc(100% - 28px));padding:16px 18px;background:var(--raised);
+ border:1px solid #45474b;border-radius:14px;box-shadow:0 6px 28px #0007;
+ font-size:.92rem;line-height:1.5
+}
+#analytics-choice .actions{margin-top:12px;gap:10px}
+#analytics-choice button{flex:1;min-height:42px;padding:0 10px}
