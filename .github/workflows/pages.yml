@@ -20,8 +20,8 @@ jobs:
           cp index.html site.js projects.js details.js style.css favicon.svg robots.txt sitemap.xml site/
           unzip -q assets-1.zip -d site
           unzip -q assets-2.zip -d site
-          test -f site/assets/cv-tr.pdf
-          test -f site/assets/cv-en.pdf
+          test -f site/assets/goktug-ballioglu-cv-tr.pdf
+          test -f site/assets/goktug-ballioglu-cv-en.pdf
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
