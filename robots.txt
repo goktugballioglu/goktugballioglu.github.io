@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://gokthunder.github.io/sitemap.xml
+Sitemap: https://goktugballioglu.github.io/sitemap.xml
