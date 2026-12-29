@@ -141,7 +141,6 @@ function display(){
   $('#certificates ul').innerHTML=certificates.map(name=>`<li>${name}</li>`).join('');
   renderContact();
   $('#back').textContent=u.top;
-  if($('#analytics-choice')) translateAnalytics();
   $('#close').setAttribute('aria-label',u.close);
   $('#close').innerHTML=icon('close');
   $('#menu').setAttribute('aria-label',u.menu);
@@ -356,57 +355,6 @@ $('#project article').onclick=e=>{
   if(button)openViewer([...$('#project article').querySelectorAll('figure img')].indexOf(e.target.matches('img')?e.target:button.querySelector('img')));
   if(e.target.closest('.backProject'))closeProject();
 };
-function translateAnalytics(){
-  $('#analytics-settings').textContent=pick(['İstatistik tercihleri','Analytics preferences']);
-  $('#analytics-choice p').textContent=pick([
-    'Ziyaretçi sayısını ölçmek için Google Analytics çerezlerine izin veriyor musun?',
-    'Allow Google Analytics cookies to count visitors?'
-  ]);
-  $('#analytics-allow').textContent=pick(['İzin ver','Allow']);
-  $('#analytics-deny').textContent=pick(['Reddet','Decline']);
-}
-function setupAnalytics(){
-  const panel=$('#analytics-choice');
-  if(!panel || location.hostname!=='goktugballioglu.github.io')return;
-  const key='portfolio-analytics';
-  const id='G-KGNRMJWHGP';
-  let choice;
-  try{choice=localStorage.getItem(key)}catch{return}
-  function start(){
-    if(document.getElementById('analytics-tag'))return;
-    window['ga-disable-'+id]=false;
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){window.dataLayer.push(arguments)}
-    gtag('js',new Date());
-    gtag('config',id,{
-      allow_google_signals:false,
-      allow_ad_personalization_signals:false,
-      page_location:location.origin+location.pathname
-    });
-    const tag=document.createElement('script');
-    tag.id='analytics-tag';
-    tag.async=true;
-    tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
-    document.head.append(tag);
-  }
-  function choose(allow){
-    try{localStorage.setItem(key,allow?'yes':'no')}catch{}
-    panel.hidden=true;
-    if(allow)start();
-    else{
-      window['ga-disable-'+id]=true;
-      for(const name of ['_ga','_ga_'+id.slice(2)])document.cookie=name+'=; Max-Age=0; Path=/; Secure';
-    }
-  }
-  const settings=$('#analytics-settings');
-  settings.hidden=false;
-  settings.onclick=()=>{panel.hidden=false;$('#analytics-deny').focus()};
-  $('#analytics-allow').onclick=()=>choose(true);
-  $('#analytics-deny').onclick=()=>choose(false);
-  if(choice==='yes')start();
-  else if(choice!=='no')panel.hidden=false;
-}
 display();
 document.documentElement.classList.add('interactive');
 route();
-setupAnalytics();
