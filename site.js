@@ -198,7 +198,10 @@ modal.onclick=e=>{
 };
 $('#menu').onclick=()=>setMenu(!$('#nav').classList.contains('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))setMenu(false)});
+document.addEventListener('click',e=>{
+  // The menu icon is replaced during the click, so use the original event path.
+  if(!e.composedPath().includes($('#menu')))setMenu(false);
+});
 window.addEventListener('hashchange',route);
 window.addEventListener('scroll',markSection,{passive:true});
 const form = $('#message-form');
