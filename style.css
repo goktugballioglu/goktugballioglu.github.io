@@ -55,7 +55,7 @@ h1{font-size:clamp(4.5rem,7.1vw,6.45rem);letter-spacing:-.066em;line-height:1.03
 .portrait-area{position:relative;display:grid;place-items:center}
 .orbit{width:min(100%,460px);aspect-ratio:1;position:relative;display:grid;place-items:center}
 .portrait{width:80%;border-radius:50%;overflow:hidden;background:#24262a;box-shadow:0 0 0 1px #eaa0628c,0 0 0 12px #151417}
-.portrait img{width:100%;aspect-ratio:1;height:auto;transform:scale(1.17) translate(2%,2.6%)}
+.portrait img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;object-position:center top;transform:translate(3%,12%) scale(2.04)}
 .ticks,.orbit-line,.orbit:before,.orbit:after{position:absolute;inset:0;border-radius:50%;pointer-events:none}
 .ticks{background:repeating-conic-gradient(from 0deg,#c1beb9a8 0deg .32deg,transparent .33deg 3deg);mask:radial-gradient(closest-side,transparent 96%,#000 96.4%)}
 .orbit-line{inset:5.3%;background:conic-gradient(from -42deg,#ff944f 0 80deg,#fac7a62f 80deg 163deg,#ff944f 163deg 192deg,#fac7a62f 192deg 287deg,#ff944f 287deg 314deg,#fac7a62f 314deg);mask:radial-gradient(closest-side,transparent 99%,#000 99.3%)}
@@ -74,9 +74,8 @@ h1{font-size:clamp(4.5rem,7.1vw,6.45rem);letter-spacing:-.066em;line-height:1.03
 .feature{flex-direction:column;border-radius:15px;background:#191c20;overflow:hidden;border:1px solid #35383e}
 .feature:only-child{grid-column:1/-1;max-width:690px}
 .media{aspect-ratio:2.13;overflow:hidden;background:#121719;position:relative}
-.media img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:transform .5s}
+.media img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .5s}
 .feature:hover{border-color:#a5663e}
-.feature:hover img{transform:scale(1.01)}
 .card-text{padding:27px 29px 20px;flex:1}
 .kind{font-size:.82rem;font-weight:500;letter-spacing:.045em}
 .card h3{margin:10px 0 13px}
@@ -97,7 +96,7 @@ h1{font-size:clamp(4.5rem,7.1vw,6.45rem);letter-spacing:-.066em;line-height:1.03
 .job-title{gap:12px;flex-wrap:wrap}
 .job h3{font-size:1.35rem}
 .job strong{display:block;color:var(--gold);font-size:.93rem;margin:6px 0 10px;font-weight:600}
-#bio{margin:22px 0}
+#bio{margin:22px 0;text-align:justify;hyphens:manual;text-align-last:start}
 .underlink{border-bottom:1px solid}
 #skills>div,details li{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--line)}
 #skills>div:first-child{padding-top:0}
@@ -234,7 +233,6 @@ figcaption{padding-top:8px;font-size:.9rem;color:var(--muted)}
 .modal-bar{display:flex;gap:14px;align-items:center;background:var(--raised)}
 .modal-bar span{flex:1}
 #switchLang,.backProject{color:var(--gold);font-weight:700;padding:10px}
-.media img{object-fit:contain}
 .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 article figure button{display:flex;flex-direction:column;align-items:center;width:100%;cursor:zoom-in}
 article figure img,.gallery img{width:100%;height:auto;aspect-ratio:auto;max-height:480px;object-fit:contain;background:transparent}
@@ -323,3 +321,24 @@ figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
 }
 
 .project-video{display:inline-flex;margin-top:20px;padding-block:10px}
+.intro .cv-downloads{margin-top:14px}
+.cv-downloads .button{background:transparent;min-height:49px;white-space:nowrap}
+.cv-downloads .button svg{display:block;flex:none}
+#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card h3,.study h4,#project-heading{overflow-wrap:break-word;text-wrap:balance}
+.card h3{font-size:clamp(1.25rem,1.85vw,1.55rem);line-height:1.23}
+.card-text{padding:22px 24px 15px}
+.inspect{padding:4px 24px 21px}
+.card .tags{margin-top:15px}
+.card .tags span{font-size:.8rem}
+.gallery figure{display:flex;flex-direction:column}
+#project .gallery figure button{flex:1}
+@media(max-width:720px){
+  #cards{grid-template-columns:1fr}
+  .card-text{padding:20px 18px 12px}
+  .inspect{padding:4px 18px 18px}
+}
+@media(max-width:480px){
+  .cv-downloads{display:grid;grid-template-columns:1fr}
+  #bio{font-kerning:normal;overflow-wrap:break-word}
+}

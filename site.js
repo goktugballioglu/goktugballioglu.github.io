@@ -2,28 +2,28 @@ const $ = selector => document.querySelector(selector);
 const panels = ['home','projects','experience','about','contact'];
 const ui = {
   tr: {
-    nav:['Ana sayfa','Projeler','Deneyim','Hakkımda','İletişim'],
+    nav:['Ana Sayfa','Projeler','Deneyim','Hakkımda','İletişim'],
     role:'Elektrik-Elektronik Mühendisi', city:'Ankara, Türkiye',
     intro:'Elektronik donanım tasarımı, güç elektroniği, PCB tasarımı ve gömülü sistemler üzerine çalışıyorum.',
-    work:'Projelerimi gör', contact:'İletişime geç', cv:'CV indir', top:'Başa dön',
+    work:'Projelerimi gör', contact:'İletişime geç', top:'Başa dön',
     categories:['Tümü','PCB tasarımı','Güç elektroniği','Gömülü sistemler','Donanım tasarımı','Analog elektronik','Dijital elektronik','RF ve anten','Simülasyon ve doğrulama','Yenilenebilir enerji','CBS ve mekânsal analiz','Mühendislik veri analizi','Enerji sistemleri','Optimizasyon'],
     open:'Projeyi incele', close:'Kapat',  menu:'Menü',
     bio:'Çankaya Üniversitesi Elektrik-Elektronik Mühendisliği bölümünden Haziran 2026’da mezun oldum. Ankara’da yaşıyorum. Elektronik sistemlerin şematik tasarımından PCB yerleşimine, komponent seçiminden prototip geliştirme ve doğrulama süreçlerine kadar farklı mühendislik alanlarında çalışmalar yürütüyorum.',
-    skills:['Devre ve PCB tasarımı','Gömülü sistemler','Test ve doğrulama','Simülasyon ve analiz'],
+    skills:['Devre Ve PCB Tasarımı','Gömülü Sistemler','Test Ve Doğrulama','Simülasyon Ve Analiz'],
     tools:'Osiloskop, multimetre, lehimleme, kart testi ve hata ayıklama',
-    cert:'Sertifikalar ve eğitimler'
+    cert:'Sertifikalar Ve Eğitimler'
   },
   en: {
     nav:['Home','Projects','Experience','About','Contact'],
-    role:'Electrical and Electronics Engineer',city:'Ankara, Türkiye',
+    role:'Electrical And Electronics Engineer',city:'Ankara, Türkiye',
     intro:'I work on electronic hardware design, power electronics, PCB design and embedded systems.',
-    work:'View projects',contact:'Get in touch',cv:'Download CV',top:'Back to top',
+    work:'View projects',contact:'Get in touch',top:'Back to top',
     categories:['All','PCB design','Power electronics','Embedded systems','Hardware Design','Analog Electronics','Digital Electronics','RF & Antenna','Simulation & Verification','Renewable Energy','GIS & Spatial Analysis','Engineering Data Analysis','Energy Systems','Optimization'],
     open:'View project',close:'Close', menu:'Menu',
     bio:'I graduated from Çankaya University in June 2026 with a degree in Electrical and Electronics Engineering. I live in Ankara. My engineering work spans schematic design and PCB layout for electronic systems, component selection, prototype development and validation.',
-    skills:['Circuit and PCB design','Embedded systems','Testing and validation','Simulation and analysis'],
+    skills:['Circuit And PCB Design','Embedded Systems','Testing And Validation','Simulation And Analysis'],
     tools:'Oscilloscope, multimeter, soldering, board testing and hardware debugging',
-    cert:'Certifications and training'
+    cert:'Certifications And Training'
   }
 };
 const icons = {
@@ -40,6 +40,9 @@ function icon(name){
 let lang=new URL(location.href).searchParams.get('lang')==='en'?'en':'tr';
 const topics=['all','pcb','power','embedded','hardware','analog','digital','rf','simulation','renewable','gis','analysis','energy','optimization'];
 const modal=$('#project');
+for(const link of document.querySelectorAll('.cv-downloads a')){
+  link.insertAdjacentHTML('afterbegin',icon('download'));
+}
 const pick=pair=>pair[lang==='en'?1:0];
 const tags=p=>'<div class="tags">'+p.topics.map(key=>ui[lang].categories[topics.indexOf(key)]).map(tag=>'<span>'+tag+'</span>').join('')+'</div>';
 const img=photo=>`<img src="assets/${photo[0]}" alt="${pick(photo.slice(1))}" loading="lazy">`;
@@ -103,6 +106,16 @@ function showDetails(p){
     heading.focus({preventScroll:true});
   }
 }
+function renderBio(text){
+  // Explicit syllable breaks keep narrow justified lines readable in browsers without language dictionaries.
+  const words=lang==='tr'
+    ? ['Üni-ver-si-te-si','Elekt-ro-nik','Mü-hen-dis-li-ği','bö-lü-mün-den','ya-şı-yo-rum','sis-tem-le-rin','şe-ma-tik','ta-sa-rı-mın-dan','yer-le-şi-mi-ne','kom-po-nent','se-çi-min-den','pro-to-tip','ge-liş-tir-me','doğ-ru-la-ma','sü-reç-le-ri-ne','mü-hen-dis-lik','alan-la-rın-da','ça-lış-ma-lar','yü-rü-tü-yo-rum']
+    : ['Uni-ver-si-ty','Elec-tri-cal','Elec-tron-ics','En-gi-neer-ing','en-gi-neer-ing','sche-mat-ic','elec-tron-ic','com-po-nent','se-lec-tion','pro-to-type','de-vel-op-ment','val-i-da-tion'];
+  for(const word of words){
+    text=text.replaceAll(word.replaceAll('-',''),word.replaceAll('-','\u00ad'));
+  }
+  $('#bio').textContent=text;
+}
 function display(){
   const u=ui[lang];
   document.documentElement.lang=lang;
@@ -115,18 +128,13 @@ function display(){
   $('#city').innerHTML=icon('pin')+u.city;
   $('#see-work').innerHTML=icon('layers')+u.work;
   $('#contact-me').innerHTML=icon('mail')+u.contact;
-  for(const el of [$('#cv')]){
-    el.innerHTML=icon('download')+u.cv;
-    el.href='assets/cv-'+lang+'.pdf';
-    el.setAttribute('hreflang',lang);
-  }
   for(const [i,key] of panels.entries()){
     if(i)$('#'+key+'-title').textContent=u.nav[i];
   }
   $('#jobs').innerHTML=jobs.map(j=>`<div class="job">
     <div class="job-title"><h3>${j[0]}</h3><span>${j[1]}</span></div>
     <strong>${pick(j.slice(2))}</strong><p>${pick(j.slice(4))}</p></div>`).join('');
-  $('#bio').textContent=u.bio;
+  renderBio(u.bio);
   const tools=['Altium Designer, KiCad, EasyEDA, OrCAD, Proteus','STM32, ESP8266, ATmega328P, C, SPI, I2C, UART, CAN',u.tools,'LTspice, MATLAB, Simulink, Ansys, ADS'];
   $('#skills').innerHTML=tools.map((tool,i)=>`<div><dt>${u.skills[i]}</dt><dd>${tool}</dd></div>`).join('');
   $('#certificates summary').textContent=u.cert;
