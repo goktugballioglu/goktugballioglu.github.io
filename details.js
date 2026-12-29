@@ -408,8 +408,8 @@ const projects = [
       [
         "Yerleşim",
         "Layout",
-        "Optik giriş, sayaç ve röle kart üzerinde sıralı. İki iç katmanda GND poligonları var. 19 Ağustos 2026 DRC kaydı dokuz kuralda sıfır ihlal gösteriyor.",
-        "The optical input, counter and relay follow the signal path. Both inner layers carry ground pours. The 19 August 2026 DRC report lists zero violations across nine rules."
+        "Optik giriş, sayaç ve röle kart üzerinde sıralı. İki iç katmanda GND poligonları var.",
+        "The optical input, counter and relay follow the signal path. Both inner layers carry ground pours."
       ]
     ],
     "photos": [
